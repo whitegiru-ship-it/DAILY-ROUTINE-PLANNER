@@ -1,0 +1,50 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Routine Planner</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #121212;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 8px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        li {
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Daily Routine Planner</h1>
+
+    <form method="POST">
+        <input type="time" name="wake" required><br>
+        <input type="number" name="study" placeholder="Study hours" required><br>
+        <input type="number" name="exercise" placeholder="Exercise minutes" required><br>
+        <input type="time" name="sleep" required><br>
+        <button type="submit">Generate Schedule</button>
+    </form>
+
+    <h2>Your Schedule</h2>
+    <ul>
+        {% for item in schedule %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

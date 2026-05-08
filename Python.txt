@@ -1,0 +1,26 @@
+
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+@app.route('/', methods=['GET', 'POST'])
+def home():
+    schedule = []
+    
+    if request.method == 'POST':
+        wake = request.form['wake']
+        study = request.form['study']
+        exercise = request.form['exercise']
+        sleep = request.form['sleep']
+
+        schedule = [
+            f"Wake up at {wake}",
+            f"Study for {study} hours",
+            f"Exercise for {exercise} minutes",
+            f"Sleep at {sleep}"
+        ]
+
+    return render_template('index.html', schedule=schedule)
+
+if __name__ == '__main__':
+    app.run(debug=True)
